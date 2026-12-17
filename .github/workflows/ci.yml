@@ -1,0 +1,13 @@
+name: CI
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Pass
+        run: echo 'The change-pr sandbox CI passes on every PR.'

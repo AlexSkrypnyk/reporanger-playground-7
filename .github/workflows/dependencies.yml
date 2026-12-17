@@ -1,0 +1,19 @@
+name: Dependencies
+
+on:
+  pull_request:
+
+permissions: {}
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      # The first attempt of every run times out, as a registry outage would.
+      # A rerun passes.
+      - name: Fetch dependencies
+        run: |
+          if [ "${GITHUB_RUN_ATTEMPT}" = "1" ]; then
+            curl --fail --silent --show-error --max-time 10 https://10.255.255.1/packages.json
+          fi
+          echo 'Dependencies fetched.'
